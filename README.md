@@ -1,6 +1,16 @@
 # Service Reliability Lab
 
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 <!-- reviewer-entry:begin -->
+
+**Circuit recovery**
+
+```mermaid
+flowchart LR
+    A["Two exhausted reads"] --> B["Open for 30 seconds"] --> C["Admit one probe"] --> D["Close on success"]
+```
+
 ## Start with the implementation
 
 The dependency policy and executable verifier are C#. The HTML demo replays decisions recorded by the .NET runner; it does not send live dependency requests.
@@ -83,10 +93,10 @@ do not change the ZIP. Fixed ZIP metadata and uncompressed members make its
 bytes reproducible across Windows and Linux. Existing output folders are never
 overwritten; use a fresh `--output` directory for another run.
 
-CI retains the original 48 checks and adds 23 deterministic assertions, reproduces traces
+The disabled workflow retains the original 48 checks and adds 23 deterministic assertions, reproduces traces
 and HTML, runs the packaging safety cases and compares the actual generated ZIP
 members/manifest against Git. The package checker does not verify an SSH
-signature; use the separate signature commands above. A dependent CI job compares
+signature; use the separate signature commands above. A dependent workflow step compares
 both operating systems' actual package bytes without rebuilding. A downloaded source ZIP
 can run the verifier without Git, but reproducing its package requires a clean
 Git checkout of the manifest's commit.
@@ -114,7 +124,7 @@ client and URI are supplied by the application; the demo does not make HTTP call
 - [Generated traces](demo/traces.json): fixed inputs and replay events. The outage
   uses six dependency attempts across two logical reads, then rejects the third
   request without a dependency call. Recovery adds one probe, for seven calls.
-- [CI workflow](.github/workflows/verify.yml): Windows and Linux run the same
+- [Disabled workflow](.github/workflows/verify.yml) defines the same
   checks, regenerate trace bytes and verify the self-contained HTML.
 
 ## Verify a download
@@ -173,7 +183,7 @@ It is not an order-submission policy or a production deployment claim.
 Developed with AI assistance as independent public portfolio work. MIT licensed;
 employer code and private research are not included.
 
-[CI resource policy](docs/CI-POLICY.md): documentation-only changes get real lightweight document/pipeline checks; source, tag and manual runs retain native validation. Published runtime tags and release assets remain unchanged.
+[CI resource policy](docs/CI-POLICY.md): the workflow definition separates documentation checks from native validation. GitHub Actions is disabled. Published runtime tags and release assets remain unchanged.
 
 ## Explain ignored completions
 
