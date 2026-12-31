@@ -1,6 +1,18 @@
 using System.Text.Json;
 using ServiceReliability;
 
+if (args.FirstOrDefault() == "--deadline")
+{
+    if (args.Length != 2)
+    {
+        Console.Error.WriteLine("Usage: Demo --deadline OUTPUT.json");
+        Environment.ExitCode = 2;
+        return;
+    }
+    await DeadlineDemo.WriteAsync(Path.GetFullPath(args[1]));
+    return;
+}
+
 var output = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.GetFullPath("demo/traces.json");
 var scenarios = new List<object>();
 foreach (var scenario in new[] { "healthy", "transient", "exhausted", "recovery" })

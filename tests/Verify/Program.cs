@@ -287,6 +287,7 @@ if (args.Length != 0)
     output.Write(bytes);
 }
 Console.WriteLine($"M1 baseline={baselineChecks}; added={newChecks}; fixtures={staleFixtures.Count}");
+await DeadlineChecks.RunAsync(Check);
 Console.WriteLine($"PASS {passed} independent checks");
 sealed class Scripted(Func<CancellationToken, Task<string>> action) : IReadDependency
 {

@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.4-preview.1"
+VERSION = "0.1.5-preview.1"
 ALLOWED = frozenset({
     "tools/sdk10_hosted_inputs.py", "tools/sdk10-inputs.lock.json", "tools/sdk10-members.jsonl",
     ".editorconfig", ".gitattributes", ".gitignore", ".github/workflows/verify.yml",
@@ -20,6 +20,9 @@ ALLOWED = frozenset({
     "tests/Verify/Program.cs", "tests/Verify/Verify.csproj",
     "scripts/package.py", "scripts/check_package.py", "scripts/test_package.py",
     "scripts/build_demo.py", "scripts/compare_traces.py",
+    "SECURITY.md", "docs/REQUEST-DEADLINE.md", "demo/deadline-results.json",
+    "src/Reliability/RequestDeadline.cs", "src/Demo/DeadlineDemo.cs", "src/Demo/ManualTimeProvider.cs",
+    "tests/Verify/DeadlineChecks.cs",
 })
 MANIFEST = "BUILD-MANIFEST.json"
 KEY = "SIGNING-PUBLIC-KEY.pub"

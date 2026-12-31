@@ -1,0 +1,80 @@
+{
+  "schema": "service-reliability-deadline-v1",
+  "scenarios": [
+    {
+      "id": "fallback-succeeds",
+      "requestBudgetMs": 100,
+      "attemptCapMs": 60,
+      "elapsedMs": 85,
+      "outcome": "succeeded",
+      "value": "fallback",
+      "attempts": [
+        {
+          "dependency": "primary",
+          "scheduledDelayMs": 70,
+          "outcome": "cancelled-deadline",
+          "startedAtMs": 0,
+          "elapsedMs": 60,
+          "remainingBeforeMs": 100,
+          "remainingAfterMs": 40,
+          "limitMs": 60,
+          "cancellationRequested": true
+        },
+        {
+          "dependency": "fallback",
+          "scheduledDelayMs": 25,
+          "outcome": "succeeded",
+          "startedAtMs": 60,
+          "elapsedMs": 25,
+          "remainingBeforeMs": 40,
+          "remainingAfterMs": 15,
+          "limitMs": 40,
+          "cancellationRequested": false
+        }
+      ]
+    },
+    {
+      "id": "shared-deadline-exhausted",
+      "requestBudgetMs": 100,
+      "attemptCapMs": 60,
+      "elapsedMs": 100,
+      "outcome": "deadline-exhausted",
+      "value": null,
+      "attempts": [
+        {
+          "dependency": "primary",
+          "scheduledDelayMs": 70,
+          "outcome": "cancelled-deadline",
+          "startedAtMs": 0,
+          "elapsedMs": 60,
+          "remainingBeforeMs": 100,
+          "remainingAfterMs": 40,
+          "limitMs": 60,
+          "cancellationRequested": true
+        },
+        {
+          "dependency": "fallback",
+          "scheduledDelayMs": 80,
+          "outcome": "cancelled-deadline",
+          "startedAtMs": 60,
+          "elapsedMs": 40,
+          "remainingBeforeMs": 40,
+          "remainingAfterMs": 0,
+          "limitMs": 40,
+          "cancellationRequested": true
+        },
+        {
+          "dependency": "extra",
+          "scheduledDelayMs": 1,
+          "outcome": "rejected-deadline",
+          "startedAtMs": 100,
+          "elapsedMs": 0,
+          "remainingBeforeMs": 0,
+          "remainingAfterMs": 0,
+          "limitMs": 0,
+          "cancellationRequested": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5-preview.1
+
+- Add a local C# demo of sequential fallback dependencies sharing a monotonic request deadline.
+- Report cancelled attempts, remaining budget, successful fallback and deadline rejection in `service-reliability-deadline-v1` JSON.
+- Keep the 71 circuit-policy checks and add 14 deadline assertions. Retain SDK 10.0.404, replay-v1 and the existing browser examples.
+- Package exact Git source plus checksums. See the [upgrade and report contract](docs/REQUEST-DEADLINE.md).
+
 ## 0.1.4-preview.1
 
 - Package an exact stable SDK10.0.404 `global.json` pin, disabling SDK
